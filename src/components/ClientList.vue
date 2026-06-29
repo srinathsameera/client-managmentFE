@@ -1,117 +1,256 @@
 <template>
-  <v-container>
-    <v-row class="mb-2" align="center">
-      <v-col>
-        <v-text-field
-          v-model="search"
-          prepend-inner-icon="mdi-magnify"
-          label="Search"
-          hide-details
-          density="compact"
+  <v-card rounded="lg" elevation="1">
+    <!-- desktop table -->
+    <v-data-table
+      v-if="!$vuetify.display.smAndDown"
+      :headers="headers"
+      :items="clients"
+      hover
+      class="rounded-lg"
+    >
+      <template v-slot:[`item.project_budget`]="{ item }">
+        {{ formatCurrency(item.project_budget) }}
+      </template>
+
+      <template v-slot:[`item.actions`]="{ item }">
+
+        <!-- view -->
+        <v-btn
+          size="x-small"
+          color="blue"
+          variant="tonal"
+          class="mr-1"
+          icon
+          @click="onView(item)"
+        >
+          <v-icon size="16">mdi-eye</v-icon>
+        </v-btn>
+
+        <!-- edit -->
+        <v-btn
+          size="x-small"
+          color="orange"
+          variant="tonal"
+          class="mr-1"
+          icon
+          @click="$emit('edit', item)"
+        >
+          <v-icon size="16">mdi-pencil</v-icon>
+        </v-btn>
+
+        <!-- delete -->
+        <v-btn
+          size="x-small"
+          color="red"
+          variant="tonal"
+          icon
+          @click="onDelete(item)"
+        >
+          <v-icon size="16">mdi-delete</v-icon>
+        </v-btn>
+      </template>
+
+      <!-- no data template -->
+      <template #no-data>
+        <div class="text-center pa-6">
+          <v-icon size="48" color="grey-lighten-1">mdi-account-off</v-icon>
+          <div class="text-body-2 text-medium-emphasis mt-2">
+            No clients found
+          </div>
+        </div>
+      </template>
+    </v-data-table>
+
+    <!-- mobile card list -->
+    <template v-else>
+      <!-- no data  -->
+      <div v-if="clients.length === 0" class="text-center pa-6">
+        <v-icon size="48" color="grey-lighten-1">mdi-account-off</v-icon>
+        <div class="text-body-2 text-medium-emphasis mt-2">
+          No clients found
+        </div>
+      </div>
+
+      <v-list v-else lines="two" class="pa-2">
+        <v-card
+          v-for="client in clients"
+          :key="client.id"
+          rounded="lg"
           variant="outlined"
-        />
-      </v-col>
-      <v-col cols="auto">
-        <v-btn color="primary" prepend-icon="mdi-plus" @click="showForm = true">Add Client</v-btn>
-      </v-col>
-    </v-row>
+          class="mb-3"
+        >
+          <v-card-text class="pa-3">
+            <div class="d-flex align-center justify-space-between">
+              <div class="d-flex align-center">
+                <!-- icon -->
+                <v-avatar color="primary" size="38" class="mr-3">
+                  <span class="text-body-2 font-weight-bold text-white">{{
+                    getInitials(client.name)
+                  }}</span>
+                </v-avatar>
+                <div>
 
-    <v-card>
-      <v-data-table :headers="headers" :items="clients" :search="search" hover>
-        <template v-slot:[`item.actions`]="{ item }">
+                  <!-- full name -->
+                  <div class="text-body-1 font-weight-bold">
+                    {{ client.name }}
+                  </div>
 
-          <!-- view details -->
-          <v-icon
-            size="small"
-            color="blue"
-            class="mr-2"
-            @click="
-              editClient = item;
-              showForm = true;
-            "
-            >mdi-eye</v-icon
-          >
-          <!-- edit  -->
-          <v-icon
-            size="small"
-            color="orange"
-            class="mr-2"
-            @click="
-              editClient = item;
-              showForm = true;
-            "
-            >mdi-pencil</v-icon
-          >
-          <!-- delete -->
-          <v-icon size="small" color="red" @click="deleteClient(item.id)"
-            >mdi-delete</v-icon
-          >
-        </template>
-      </v-data-table>
-    </v-card>
+                  <!-- phone number -->
+                  <div class="text-caption text-medium-emphasis">
+                    {{ client.phone }}
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex gap-1">
 
-    <ClientForm
-      v-if="showForm"
-      :client="editClient"
-      @save="onSave"
-      @close="closeForm"
+                <!-- view btn -->
+                <v-btn
+                  size="x-small"
+                  color="blue"
+                  variant="tonal"
+                  icon
+                  @click="onView(client)"
+                >
+                  <v-icon size="14">mdi-eye</v-icon>
+                </v-btn>
+
+                <!-- edit btn -->
+                <v-btn
+                  size="x-small"
+                  color="orange"
+                  variant="tonal"
+                  icon
+                  @click="$emit('edit', client)"
+                >
+                  <v-icon size="14">mdi-pencil</v-icon>
+                </v-btn>
+
+                <!-- delete btn -->
+                <v-btn
+                  size="x-small"
+                  color="red"
+                  variant="tonal"
+                  icon
+                  @click="onDelete(client)"
+                >
+                  <v-icon size="14">mdi-delete</v-icon>
+                </v-btn>
+              </div>
+            </div>
+
+            <v-divider class="my-2" />
+
+            <v-row dense class="mt-1">
+
+              <!-- email -->
+              <v-col cols="6">
+                <div class="text-caption text-medium-emphasis">Email</div>
+                <div class="text-caption font-weight-medium text-truncate">
+                  {{ client.email }}
+                </div>
+              </v-col>
+
+              <!-- budget -->
+              <v-col cols="6">
+                <div class="text-caption text-medium-emphasis">Budget</div>
+                <div class="text-caption font-weight-bold text-primary">
+                  {{ formatCurrency(client.project_budget) }}
+                </div>
+              </v-col>
+            </v-row>
+          </v-card-text>
+        </v-card>
+      </v-list>
+    </template>
+
+    <!-- view model -->
+    <ClientView
+      v-if="showView"
+      :client="viewTarget"
+      @close="showView = false"
     />
-  </v-container>
+
+    <!-- delete confirmation dialog -->
+    <DeleteConfirmation
+      v-if="showDelete"
+      :client-name="deleteTarget?.name"
+      @confirm="confirmDelete"
+      @close="showDelete = false"
+    />
+  </v-card>
 </template>
 
 <script>
-import ClientForm from './ClientForm.vue'
+import clientApi from "../Api/modules/clientApi.js";
+import DeleteConfirmation from "./DeleteConfirmation.vue";
+import ClientView from "./ClientView.vue";
 
 export default {
   name: "ClientList",
-  components: { ClientForm },
+
+  components: { DeleteConfirmation, ClientView },
+
+  emits: ["edit", "refresh"],
 
   props: {
-    clients: {
-      type: Array,
-      default: () => []
-    }
+    clients: { type: Array, default: () => [] },
+    search: { type: String, default: "" },
   },
 
   data() {
     return {
-      search: "",
-      showForm: false,
-      editClient: null,
+      showDelete: false,
+      deleteTarget: null,
+      showView: false,
+      viewTarget: null,
       headers: [
         { title: "Name", key: "name" },
         { title: "Email", key: "email" },
         { title: "Phone", key: "phone" },
-        { title: "Budget", key: "project_budget" },
-        { title: "Actions", key: "actions", sortable: false },
+        { title: "Budget (LKR)", key: "project_budget" },
+        { title: "Actions", key: "actions", sortable: false, align: "center" },
       ],
-     
     };
   },
+
   methods: {
-    // delete client
-    deleteClient(id) {
-      this.clients = this.clients.filter((client) => client.id !== id);
+    // open view model
+    onView(item) {
+      this.viewTarget = item;
+      this.showView = true;
     },
 
-    // save client
-    onSave(client) {
-      if (client.id) {
-        // Update existing client
-        const index = this.clients.findIndex((c) => c.id === client.id);
-        this.clients.splice(index, 1, client);
-      } else {
-        // Add new client
-        client.id = this.clients.length + 1;
-        this.clients.push(client);
-      }
-      this.closeForm();
+    // open delete model 
+    onDelete(item) {
+      this.deleteTarget = item;
+      this.showDelete = true;
     },
 
-    // close form
-    closeForm() {
-      this.showForm = false;
-      this.editClient = null;
+    // delete client --call api
+    async confirmDelete() {
+      await clientApi.deleteClient(this.deleteTarget.id);
+      this.showDelete = false;
+      this.deleteTarget = null;
+      this.$emit("refresh");
+    },
+
+    // get initials from name
+    getInitials(name) {
+      return name
+        .split(" ")
+        .map((w) => w[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2);
+    },
+
+    // format currency to LKR
+    formatCurrency(value) {
+      if (!value) return "—";
+      return new Intl.NumberFormat("en-LK", {
+        style: "currency",
+        currency: "LKR",
+      }).format(value);
     },
   },
 };
