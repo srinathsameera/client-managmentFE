@@ -12,9 +12,7 @@
         />
       </v-col>
       <v-col cols="auto">
-        <v-btn color="primary" prepend-icon="mdi-plus" @click="showForm = true"
-          >Add Client</v-btn
-        >
+        <v-btn color="primary" prepend-icon="mdi-plus" @click="showForm = true">Add Client</v-btn>
       </v-col>
     </v-row>
 
@@ -62,8 +60,19 @@
 </template>
 
 <script>
+import ClientForm from './ClientForm.vue'
+
 export default {
   name: "ClientList",
+  components: { ClientForm },
+
+  props: {
+    clients: {
+      type: Array,
+      default: () => []
+    }
+  },
+
   data() {
     return {
       search: "",
@@ -76,22 +85,7 @@ export default {
         { title: "Budget", key: "project_budget" },
         { title: "Actions", key: "actions", sortable: false },
       ],
-      clients: [
-        {
-          id: 1,
-          name: "John Doe",
-          email: "johndoe@example.com",
-          phone: "071 2982050",
-          project_budget: "100,000",
-        },
-        {
-          id: 2,
-          name: "Jane Smith",
-          email: "janesmith@example.com",
-          phone: "098-765-4321",
-          project_budget: "200,000",
-        },
-      ],
+     
     };
   },
   methods: {
