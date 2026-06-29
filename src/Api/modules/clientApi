@@ -1,8 +1,0 @@
-import { api } from "../index";
-
-export default {
-  //get all student
-  async getClient() {
-    return await api.get(`/client`);
-  },
-}
