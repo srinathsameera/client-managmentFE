@@ -6,6 +6,11 @@ export default {
     return await api.get(`/client`);
   },
 
+  //search client by phone
+  async searchClient(phone) {
+    return await api.get(`/client`, { params: { phone } });
+  },
+
   //store client
   async storeClient(payload) {
     return await api.post(`/client/store`, payload);
@@ -13,7 +18,7 @@ export default {
 
   //edit client
   async editClient(id, payload) {
-    return await api.put(`/client/edit/${id}`, payload);
+    return await api.put(`/client/update/${id}`, payload);
   },
 
   //delete client
