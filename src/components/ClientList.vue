@@ -20,16 +20,23 @@
 
     <v-card>
       <v-data-table :headers="headers" :items="clients" :search="search" hover>
-        <template v-slot:[`item.status`]="{ item }">
-          <v-chip
-            :color="item.status === 'active' ? 'success' : 'error'"
-            size="small"
-            >{{ item.status }}</v-chip
-          >
-        </template>
         <template v-slot:[`item.actions`]="{ item }">
+
+          <!-- view details -->
           <v-icon
             size="small"
+            color="blue"
+            class="mr-2"
+            @click="
+              editClient = item;
+              showForm = true;
+            "
+            >mdi-eye</v-icon
+          >
+          <!-- edit  -->
+          <v-icon
+            size="small"
+            color="orange"
             class="mr-2"
             @click="
               editClient = item;
@@ -37,6 +44,7 @@
             "
             >mdi-pencil</v-icon
           >
+          <!-- delete -->
           <v-icon size="small" color="red" @click="deleteClient(item.id)"
             >mdi-delete</v-icon
           >
@@ -65,7 +73,7 @@ export default {
         { title: "Name", key: "name" },
         { title: "Email", key: "email" },
         { title: "Phone", key: "phone" },
-        { title: "Status", key: "status" },
+        { title: "Budget", key: "project_budget" },
         { title: "Actions", key: "actions", sortable: false },
       ],
       clients: [
@@ -73,15 +81,15 @@ export default {
           id: 1,
           name: "John Doe",
           email: "johndoe@example.com",
-          phone: "123-456-7890",
-          status: "active",
+          phone: "071 2982050",
+          project_budget: "100,000",
         },
         {
           id: 2,
           name: "Jane Smith",
           email: "janesmith@example.com",
           phone: "098-765-4321",
-          status: "inactive",
+          project_budget: "200,000",
         },
       ],
     };
