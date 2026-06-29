@@ -7,6 +7,8 @@ import '@mdi/font/css/materialdesignicons.css'
 import router from './router'
 import App from './App.vue'
 
+import '@/assets/client.scss'
+
 const savedTheme = localStorage.getItem('theme') || 'light'
 
 const vuetify = createVuetify({

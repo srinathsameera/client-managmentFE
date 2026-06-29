@@ -1,0 +1,29 @@
+.add_client {
+  .v-card-title {
+    padding: 16px 16px 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    background-color: rgb(61, 61, 224) !important;
+    color: aliceblue !important;
+
+    &__text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      flex: 1;
+    }
+  }
+
+  // .client-form-body {
+  //   padding: 16px !important;
+  // }
+
+  // .client-form-divider {
+  //   margin-top: 12px !important;
+  //   margin-bottom: 12px !important;
+  // }
+
+  // .client-form-actions {
+  //   padding: 16px !important;
+  // }
+}
