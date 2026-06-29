@@ -7,6 +7,15 @@ import '@mdi/font/css/materialdesignicons.css'
 import router from './router'
 import App from './App.vue'
 
-const vuetify = createVuetify({ components, directives, icons: { defaultSet: 'mdi' } })
+const savedTheme = localStorage.getItem('theme') || 'light'
+
+const vuetify = createVuetify({
+  components,
+  directives,
+  icons: { defaultSet: 'mdi' },
+  theme: {
+    defaultTheme: savedTheme,
+  },
+})
 
 createApp(App).use(vuetify).use(router).mount('#app')
