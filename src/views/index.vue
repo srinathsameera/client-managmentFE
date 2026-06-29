@@ -1,5 +1,12 @@
 <template>
-  <ClientList />
+  <v-app>
+  
+
+    <!-- CONTENT -->
+    <v-main>
+      <ClientList />
+    </v-main>
+  </v-app>
 </template>
 
 <script>
